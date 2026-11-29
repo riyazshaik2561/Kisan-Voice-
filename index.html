@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2a">
+  <meta name="description" content="KisanVoice — a voice-first farming information assistant for India.">
+  <title>KisanVoice | Your farm, your language</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="KisanVoice home">
+        <span class="brand-mark">क</span>
+        <span><strong>KisanVoice</strong><small>YOUR FARM. YOUR LANGUAGE.</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill"><i></i> Prototype mode</span>
+        <button id="helpBtn" class="icon-btn" aria-label="How to use">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">VOICE-FIRST FARMING SUPPORT</p>
+          <h1>Ask about your farm.<br><em>Speak your language.</em></h1>
+          <p class="hero-sub">A simple voice assistant that helps farmers find clear, practical farming information without navigating complicated forms.</p>
+          <div class="trust-row"><span>● Telugu</span><span>● Hindi</span><span>● English</span><span>● No account needed</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="field-lines"></div><div class="plant plant-one">🌱</div><div class="plant plant-two">🌾</div>
+          <div class="voice-orb"><span>🎙️</span><small>LISTENING TO FARMERS</small></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="assistant-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">KISANVOICE ASSISTANT</p><h2>What would you like to know?</h2></div>
+            <span class="live-dot">READY</span>
+          </div>
+          <label class="field-label" for="language">Choose your language</label>
+          <select id="language" class="language-select">
+            <option value="te-IN">తెలుగు · Telugu</option>
+            <option value="hi-IN">हिन्दी · Hindi</option>
+            <option value="en-IN">English</option>
+          </select>
+          <div class="voice-stage">
+            <button id="micBtn" class="mic-button" aria-label="Start speaking"><span class="mic-icon">🎙</span><span id="micLabel">Tap to speak</span></button>
+            <p id="voiceStatus" class="voice-status" aria-live="polite">Press the microphone and ask your farming question.</p>
+            <div class="wave" id="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          </div>
+          <div class="or-divider"><span>OR TYPE YOUR QUESTION</span></div>
+          <form id="askForm" class="ask-form">
+            <input id="questionInput" type="text" autocomplete="off" placeholder="e.g. My cotton leaves are turning yellow..." aria-label="Type your farming question">
+            <button type="submit" class="send-btn" aria-label="Send question">➜</button>
+          </form>
+          <div class="quick-questions">
+            <p class="field-label">TRY ASKING</p>
+            <div class="chips">
+              <button class="chip" data-question="My cotton leaves are turning yellow">🌿 Yellow leaves</button>
+              <button class="chip" data-question="How can I improve soil health?">🪴 Soil health</button>
+              <button class="chip" data-question="How should I store harvested grain?">🌾 Grain storage</button>
+              <button class="chip" data-question="How do I save water for irrigation?">💧 Save water</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="response-panel">
+          <div class="response-top"><div><p class="eyebrow">YOUR ANSWER</p><h2>Farm guidance</h2></div><span class="answer-icon">✦</span></div>
+          <div id="emptyState" class="empty-state"><div class="empty-illustration">🌱</div><h3>Your answer will appear here</h3><p>Ask a question by voice or text. KisanVoice will respond in your selected language.</p></div>
+          <article id="answerCard" class="answer-card hidden" aria-live="polite">
+            <div class="answer-meta"><span id="intentTag">CROP CARE</span><span id="confidenceTag">DEMO KNOWLEDGE</span></div>
+            <h3 id="answerTitle"></h3>
+            <p id="answerText"></p>
+            <div class="steps-wrap"><h4>Suggested next steps</h4><ol id="answerSteps"></ol></div>
+            <div class="safety-note"><strong>Important:</strong> <span id="safetyText"></span></div>
+            <div class="answer-actions"><button id="speakBtn" class="secondary-btn">▶ Listen to answer</button><button id="copyBtn" class="secondary-btn">Copy answer</button></div>
+          </article>
+          <div class="response-footer"><span>Designed for low-friction access</span><span>● Telugu · Hindi · English</span></div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="feature-card"><span class="feature-icon">🗣️</span><div><h3>Speak naturally</h3><p>Ask in your language instead of typing long questions.</p></div></div>
+        <div class="feature-card"><span class="feature-icon">📚</span><div><h3>Simple guidance</h3><p>Short, understandable steps for common farm questions.</p></div></div>
+        <div class="feature-card"><span class="feature-icon">🤝</span><div><h3>Human support matters</h3><p>Know when to contact a local agriculture officer or expert.</p></div></div>
+      </section>
+      <footer><span>© 2026 KisanVoice · Build for Bharat prototype</span><span>Information is educational, not a substitute for local expert advice.</span></footer>
+    </main>
+  </div>
+  <dialog id="helpDialog"><div class="dialog-inner"><button id="closeHelp" class="dialog-close" aria-label="Close">×</button><p class="eyebrow">QUICK GUIDE</p><h2>How to use KisanVoice</h2><ol><li>Select Telugu, Hindi or English.</li><li>Tap the microphone and allow browser microphone access.</li><li>Ask one clear question about your crop, soil, water or storage.</li><li>Listen to the answer or read the suggested steps.</li></ol><p class="small-note">Voice recognition depends on browser and device support. If it is unavailable, type your question. This prototype uses a small built-in knowledge base and does not provide live weather, market prices or diagnosis.</p></div></dialog>
+  <script src="src/app.js"></script>
+</body>
+</html>
