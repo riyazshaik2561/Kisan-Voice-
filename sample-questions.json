@@ -1,0 +1,32 @@
+[
+  {
+    "language": "en",
+    "question": "My cotton leaves are turning yellow",
+    "topic": "yellow_leaves"
+  },
+  {
+    "language": "te",
+    "question": "నా పంట ఆకులు పసుపు రంగులోకి మారుతున్నాయి",
+    "topic": "yellow_leaves"
+  },
+  {
+    "language": "hi",
+    "question": "मेरी फसल की पत्तियाँ पीली हो रही हैं",
+    "topic": "yellow_leaves"
+  },
+  {
+    "language": "en",
+    "question": "How can I improve soil health?",
+    "topic": "soil_health"
+  },
+  {
+    "language": "en",
+    "question": "How do I save water for irrigation?",
+    "topic": "water_management"
+  },
+  {
+    "language": "en",
+    "question": "How should I store harvested grain?",
+    "topic": "grain_storage"
+  }
+]
